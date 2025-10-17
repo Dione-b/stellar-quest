@@ -1,0 +1,48 @@
+{
+  "name": "stellar-quest",
+  "version": "1.0.0",
+  "description": "A JavaScript implementation of Stellar Quest challenges to help developers learn the Stellar ecosystem through hands-on coding exercises.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/level-01/1_create_account.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "echo \"Linting not configured yet\"",
+    "level1": "node src/level-01/1_create_account.js",
+    "level2": "node src/level-02/1_account_merge.js"
+  },
+  "keywords": [
+    "stellar",
+    "blockchain",
+    "cryptocurrency",
+    "tutorial",
+    "education",
+    "javascript",
+    "sdk",
+    "fintech",
+    "defi",
+    "xlm"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/stellar-quest.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/stellar-quest/issues"
+  },
+  "homepage": "https://github.com/yourusername/stellar-quest#readme",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.12.2",
+    "stellar-sdk": "^13.3.0"
+  },
+  "devDependencies": {},
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ]
+}
