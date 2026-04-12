@@ -7,10 +7,17 @@ const {
   Asset,
   BASE_FEE,
 } = require("stellar-sdk");
+const axios = require("axios");
 
 async function main() {
   try {
-    const questKeypair = Keypair.fromSecret("SCJVSLBWICSKVNKERWMSTEFEL3VFPOSQ7MOCPYFUNWCH4QMV6KDLH3CL");
+    const questKeypair = Keypair.fromSecret("my-secret-key");
+
+    console.log("Funding quest account via Friendbot...");
+    await axios.get(
+      `https://friendbot.stellar.org?addr=${questKeypair.publicKey()}`
+    );
+    console.log("Account funded!");
 
     const server = new Horizon.Server("https://horizon-testnet.stellar.org");
 

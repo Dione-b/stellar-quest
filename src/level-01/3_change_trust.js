@@ -11,14 +11,17 @@ const axios = require("axios");
 
 async function main() {
   try {
-    const questKeypair = Keypair.fromSecret("SCD7XVRYAH74B3DBURUOSHUHOE22WRJBGLVCJCXNXCVHNZCQGEQWS6KK");
+    const questKeypair = Keypair.fromSecret("my-secret-key");
     const issuerKeypair = Keypair.random();
 
-    console.log("Funding the new issuer account...");
+    console.log("Funding accounts via Friendbot...");
+    await axios.get(
+      `https://friendbot.stellar.org?addr=${questKeypair.publicKey()}`
+    );
     await axios.get(
       `https://friendbot.stellar.org?addr=${issuerKeypair.publicKey()}`
     );
-    console.log("Issuer account funded!");
+    console.log("Accounts funded!");
 
     const server = new Horizon.Server("https://horizon-testnet.stellar.org");
 
